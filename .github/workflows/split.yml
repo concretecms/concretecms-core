@@ -38,7 +38,7 @@ env:
   # These values are also read by the "Notify splitter" workflow of the source repository: don't rename or move them
   BRANCH_WHITELIST: master rx:.+\.x rx:.+-dev rx:release/.*
   TAG_BLACKLIST: rx:5\..*
-  INCREMENTAL_FILTER_BRANCH_VERSION: 2.2.1
+  INCREMENTAL_FILTER_BRANCH_VERSION: 2.2.2
 
 jobs:
   split:
@@ -105,7 +105,7 @@ jobs:
           for repository in work/source-* work/worker-*; do
             if [ -f "$repository/config" ]; then
               echo "::group::Optimizing $repository"
-              git -C "$repository" gc $GC_OPTIONS
+              git --git-dir="$repository" gc $GC_OPTIONS
               echo '::endgroup::'
             fi
           done
